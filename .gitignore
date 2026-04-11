@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Workspace build output
+ui/.next/
+ui/out/
+backend/dist/
+packages/todo-api-client/dist/
+
+# Generated OpenAPI artifacts
+packages/todo-api-client/src/docs/
+packages/todo-api-client/src/.openapi-generator/
+packages/todo-api-client/src/.openapi-generator-ignore
+backend/openapi.json
+
+# Local env files
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Single lockfile strategy
+backend/package-lock.json
+ui/package-lock.json
+
+# OS files
+.DS_Store
