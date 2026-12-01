@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Todo Hub",
-  description: "A route-based todo app built with Next.js and Express."
+  description: "Organize tasks with priorities, due dates and search."
 };
 
 export default function RootLayout({

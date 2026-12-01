@@ -104,6 +104,7 @@ router.get("/", async (req: AuthenticatedRequest, res) => {
 
   const todos = await prisma.todo.findMany({
     where,
+    // Open tasks first, soonest deadline first.
     orderBy: [{ completed: "asc" }, { dueDate: "asc" }, { createdAt: "desc" }]
   });
 
@@ -157,6 +158,7 @@ router.patch("/:id", async (req: AuthenticatedRequest, res) => {
     data.priority = payload.priority;
   }
 
+  // undefined = leave as is, null = clear the date
   if (payload.dueDate !== undefined) {
     const dueDate = payload.dueDate ? toDate(payload.dueDate) : null;
     data.dueDate = dueDate ?? null;
@@ -166,6 +168,7 @@ router.patch("/:id", async (req: AuthenticatedRequest, res) => {
     data.completed = payload.completed;
   }
 
+  // Filtering on userId as well means another user's id just comes back as 404.
   const result = await prisma.todo.updateMany({
     where: {
       id: todoId,

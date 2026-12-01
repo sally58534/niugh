@@ -33,6 +33,7 @@ export function setApiAccessToken(token: string | null | undefined) {
   }
 }
 
+// Token is read on every request, so logging in/out takes effect without rebuilding the clients.
 export const configuration = new Configuration({
   basePath: API_BASE_URL,
   accessToken: async () => readStoredAccessToken()
@@ -42,7 +43,8 @@ export const authApi = new AuthApi(configuration);
 export const todoApi = new TodosApi(configuration);
 export const systemApi = new SystemApi(configuration);
 
-async function withApiError<T>(request: Promise<T>): Promise<T> {
+// Surface the backend's { message } instead of the SDK's generic error.
+export async function withApiError<T>(request: Promise<T>): Promise<T> {
   try {
     return await request;
   } catch (error) {

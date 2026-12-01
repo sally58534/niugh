@@ -56,6 +56,7 @@ router.post("/login", async (req, res) => {
     where: { email }
   });
 
+  // Same message as a wrong password so the response doesn't reveal which emails exist.
   if (!user) {
     throw new AppError("Invalid email or password.", 401);
   }

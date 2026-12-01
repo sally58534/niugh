@@ -93,14 +93,16 @@ export function AuthPage({ mode }: AuthPageProps) {
   );
 
   const errorMessage = useMemo(() => {
-    if (signupErrorMessage) {
-      return "An error occurred during registration.";
+    const error = mode === "register" ? signupErrorMessage : loginErrorMessage;
+
+    if (!error) {
+      return null;
     }
-    if (loginErrorMessage) {
-      return "An error occurred during login.";
-    }
-    return null;
-  }, [signupErrorMessage, loginErrorMessage]);
+
+    return error instanceof Error
+      ? error.message
+      : "Something went wrong. Please try again.";
+  }, [mode, signupErrorMessage, loginErrorMessage]);
 
   return (
     <div className="min-h-screen bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">

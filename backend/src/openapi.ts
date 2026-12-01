@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 
 import YAML from "yaml";
 
+// openapi.yaml is the source of truth: Swagger UI and both generated SDKs come from it.
 const openApiYamlPath = path.resolve(process.cwd(), "../openapi/openapi.yaml");
 
 export function readOpenApiYaml() {

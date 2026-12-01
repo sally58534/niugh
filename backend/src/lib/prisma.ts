@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 
+// Reuse one client across hot reloads so dev doesn't run out of DB connections.
 const globalForPrisma = globalThis as typeof globalThis & {
   prisma?: PrismaClient;
 };

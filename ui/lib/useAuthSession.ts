@@ -37,6 +37,8 @@ function getServerSnapshot(): AuthSessionSnapshot {
   return SERVER_SNAPSHOT;
 }
 
+// useSyncExternalStore needs the same object back while nothing changed,
+// otherwise React re-renders forever. Hence the cache.
 function getClientSnapshot(): AuthSessionSnapshot {
   const storedToken = window.localStorage.getItem(TOKEN_STORAGE_KEY);
   const storedUser = window.localStorage.getItem(USER_STORAGE_KEY);
@@ -70,6 +72,7 @@ function subscribe(onStoreChange: () => void) {
   const handleChange = () => onStoreChange();
 
   window.addEventListener(AUTH_SESSION_EVENT, handleChange);
+  // "storage" fires when another tab logs in or out.
   window.addEventListener("storage", handleChange);
 
   return () => {

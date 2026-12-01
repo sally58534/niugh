@@ -5,7 +5,7 @@ import {
   TodoPATCHRequest,
   TodosApi
 } from "@niugh-internal/todo-api-client";
-import { configuration } from "../api";
+import { configuration, withApiError } from "../api";
 import useSWRMutation from "swr/mutation";
 import useSWR from "swr";
 
@@ -13,7 +13,7 @@ const todoApi = new TodosApi(configuration);
 
 export const useTodos = (filters: TodoGETRequest = {}) =>
   useSWR({ key: "todos/getTodos", request: filters }, ({ request }) =>
-    todoApi.todoGET(request)
+    withApiError(todoApi.todoGET(request))
   );
 
 export const useCreateTodo = () =>
@@ -27,7 +27,7 @@ export const useCreateTodo = () =>
         arg: CreateTodoRequest;
       }
     ) => {
-      return todoApi.todoPOST({ createTodoRequest });
+      return withApiError(todoApi.todoPOST({ createTodoRequest }));
     }
   );
 
@@ -42,7 +42,7 @@ export const useUpdateTodo = () =>
         arg: TodoPATCHRequest;
       }
     ) => {
-      return todoApi.todoPATCH({ id, updateTodoRequest });
+      return withApiError(todoApi.todoPATCH({ id, updateTodoRequest }));
     }
   );
 
@@ -57,6 +57,6 @@ export const useDeleteTodo = () =>
         arg: TodoDELETERequest;
       }
     ) => {
-      return todoApi.todoDELETE({ id });
+      return withApiError(todoApi.todoDELETE({ id }));
     }
   );

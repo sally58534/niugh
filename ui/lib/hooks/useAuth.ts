@@ -1,5 +1,5 @@
 import useSWRMutation from "swr/mutation";
-import { configuration } from "../api";
+import { configuration, withApiError } from "../api";
 import {
   AuthApi,
   AuthLoginRequest,
@@ -20,7 +20,10 @@ export const useSignup = () =>
       }: {
         arg: AuthRegisterRequest;
       }
-    ) => authApi.authRegister({ authCredentials: { email, password } })
+    ) =>
+      withApiError(
+        authApi.authRegister({ authCredentials: { email, password } })
+      )
   );
 
 export const useLogin = () =>
@@ -35,5 +38,6 @@ export const useLogin = () =>
       }: {
         arg: AuthLoginRequest;
       }
-    ) => authApi.authLogin({ authCredentials: { email, password } })
+    ) =>
+      withApiError(authApi.authLogin({ authCredentials: { email, password } }))
   );

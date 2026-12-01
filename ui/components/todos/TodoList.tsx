@@ -42,6 +42,7 @@ export function TodoList({
     setEditingForm({
       title: todo.title,
       description: todo.description ?? "",
+      // <input type="date"> wants YYYY-MM-DD
       dueDate: todo.dueDate ? todo.dueDate.toISOString().slice(0, 10) : "",
       priority: todo.priority
     });
@@ -50,6 +51,12 @@ export function TodoList({
   const cancelEditing = () => {
     setEditingId(null);
     setEditingForm(emptyTodoForm);
+  };
+
+  const confirmDelete = (todo: Todo) => {
+    if (window.confirm(`Delete "${todo.title}"? This can't be undone.`)) {
+      void onDelete(todo.id);
+    }
   };
 
   const handleSave = async (todoId: string) => {
@@ -201,7 +208,7 @@ export function TodoList({
                   </button>
                   <button
                     type="button"
-                    onClick={() => void onDelete(todo.id)}
+                    onClick={() => confirmDelete(todo)}
                     className="rounded-full border border-red-200 px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/40"
                   >
                     Delete

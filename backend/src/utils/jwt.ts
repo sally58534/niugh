@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 
+// The fallback is only for local dev; set JWT_SECRET anywhere else.
 const DEFAULT_SECRET = process.env.JWT_SECRET ?? "dev-secret-change-me";
 
 export type AuthTokenPayload = {

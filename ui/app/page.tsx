@@ -4,17 +4,17 @@ const links = [
   {
     href: "/signup",
     title: "Create account",
-    description: "Set up a new user and start tracking tasks."
+    description: "Sign up in seconds and add your first task."
   },
   {
     href: "/login",
     title: "Log in",
-    description: "Open an existing workspace and keep going."
+    description: "Pick up where you left off."
   },
   {
     href: "/todos",
     title: "View todos",
-    description: "Jump straight into the task dashboard."
+    description: "Go straight to your task list."
   }
 ];
 
@@ -24,12 +24,12 @@ export default function Home() {
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
         <section className="rounded-3xl bg-linear-to-r from-zinc-900 to-zinc-700 p-6 text-white shadow-xl">
           <p className="text-sm uppercase tracking-[0.2em] text-zinc-300">
-            Next.js routes
+            Plan your week
           </p>
           <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Todo Hub</h1>
           <p className="mt-3 max-w-2xl text-sm text-zinc-200 sm:text-base">
-            The frontend is now split into reusable components with dedicated
-            routes for sign up, login, and the todo dashboard.
+            Keep assignments, client work and everyday tasks in one place, with
+            priorities, due dates and quick search.
           </p>
         </section>
 

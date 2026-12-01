@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Generates the typed client from openapi/openapi.yaml into <project>/node_modules.
+# Runs on postinstall. npm drops the package when you install something new,
+# so run `npm run generate:api-types` again after adding dependencies.
+
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 PROJECT_DIR="${1:-$PWD}"
 PROJECT_DIR="$(cd "$PROJECT_DIR" && pwd)"

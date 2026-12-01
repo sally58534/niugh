@@ -9,7 +9,7 @@ import { AlertBanner } from "@/components/ui/AlertBanner";
 import { TodoComposer } from "./TodoComposer";
 import { TodoFiltersBar, type TodoFilterState } from "./TodoFiltersBar";
 import { TodoList } from "./TodoList";
-import type { TodoFormValues } from "./todo-form";
+import { toUpdateTodoRequest, type TodoFormValues } from "./todo-form";
 import {
   useCreateTodo,
   useDeleteTodo,
@@ -50,6 +50,7 @@ export function TodoDashboard({ user, onLogout }: TodoDashboardProps) {
     error: todoErrorMessage,
     isLoading: todosLoading
   } = useTodos({
+    // "all" only exists in the UI; the API wants the param left out.
     status: filters.status === "all" ? undefined : filters.status,
     priority: filters.priority === "all" ? undefined : filters.priority,
     search: filters.search || undefined
@@ -62,19 +63,24 @@ export function TodoDashboard({ user, onLogout }: TodoDashboardProps) {
 
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
+  // Header counts use the unfiltered list so they don't change while filtering.
+  const {
+    data: { items: allTodos } = { items: [] },
+    mutate: refreshAllTodos
+  } = useTodos();
+
   const completedCount = useMemo(
-    () => todos?.filter((todo) => todo.completed).length,
-    [todos]
+    () => allTodos.filter((todo) => todo.completed).length,
+    [allTodos]
   );
 
   const resetMessages = () => {
     setSuccessMessage(null);
   };
 
-  const refreshTodos = useCallback(
-    async () => await triggerTodos(),
-    [triggerTodos]
-  );
+  const refreshTodos = useCallback(async () => {
+    await Promise.all([triggerTodos(), refreshAllTodos()]);
+  }, [triggerTodos, refreshAllTodos]);
 
   const handleCreateTodo = async (values: TodoFormValues) => {
     try {
@@ -105,7 +111,7 @@ export function TodoDashboard({ user, onLogout }: TodoDashboardProps) {
         }
       });
 
-      triggerTodos();
+      await refreshTodos();
     } catch (error) {
       console.log("Error toggling todo:", error);
     }
@@ -117,12 +123,7 @@ export function TodoDashboard({ user, onLogout }: TodoDashboardProps) {
     try {
       await triggerUpdateTodo({
         id: todoId,
-        updateTodoRequest: {
-          title: values.title,
-          description: values.description || undefined,
-          dueDate: values.dueDate ? new Date(values.dueDate) : null,
-          priority: values.priority
-        }
+        updateTodoRequest: toUpdateTodoRequest(values)
       });
 
       setSuccessMessage("Todo updated successfully.");
@@ -183,18 +184,17 @@ export function TodoDashboard({ user, onLogout }: TodoDashboardProps) {
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
         <section className="rounded-3xl bg-linear-to-r from-zinc-900 to-zinc-700 p-6 text-white shadow-xl">
           <p className="text-sm uppercase tracking-[0.2em] text-zinc-300">
-            Portfolio project
+            Your workspace
           </p>
           <div className="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <h1 className="text-3xl font-bold sm:text-4xl">Todo Hub</h1>
               <p className="mt-2 max-w-2xl text-sm text-zinc-200 sm:text-base">
-                Keep your tasks organized with a route-based Next.js frontend
-                and a typed API client.
+                Everything you need to do, sorted by what&apos;s due first.
               </p>
             </div>
-            <div className="rounded-2xl bg-white/10 px-4 py-3 text-sm backdrop-blur">
-              <p>Total tasks: {todos.length}</p>
+            <div className="shrink-0 whitespace-nowrap rounded-2xl bg-white/10 px-4 py-3 text-sm backdrop-blur">
+              <p>Total tasks: {allTodos.length}</p>
               <p>Completed: {completedCount}</p>
             </div>
           </div>
